@@ -1,0 +1,387 @@
+/* ----- Variables: psychological palette + glassmorphism ----- */
+:root {
+  --bg-deep: #f5f4f1;
+  --bg-surface: #faf9f6;
+  --bg-elevated: #ffffff;
+  --border: rgba(0, 0, 0, 0.06);
+  --border-light: rgba(255, 255, 255, 0.7);
+  --text: #2c2c2c;
+  --text-muted: #6b7280;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-display: "Syne", "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.06);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.04);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  /* Left – red shades (Naive / costly) */
+  --left-bg: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+  --left-border: rgba(220, 38, 38, 0.2);
+  --left-accent: #dc2626;
+  --left-accent-soft: rgba(220, 38, 38, 0.12);
+  --left-card-bg: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(254,226,226,0.9) 100%);
+  /* Right – green shades (Reuse / preferred) */
+  --right-bg: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+  --right-border: rgba(22, 163, 74, 0.2);
+  --right-accent: #16a34a;
+  --right-accent-soft: rgba(22, 163, 74, 0.12);
+  --right-card-bg: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(220,252,231,0.9) 100%);
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #eab308;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+/* ----- Header ----- */
+.header {
+  padding: 20px 28px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-glass);
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.header-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.header-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* ----- Metrics strip: simple, readable ----- */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 14px 20px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--border);
+}
+
+.metrics-panel {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.metrics-panel--left {
+  border-left: 4px solid #dc2626;
+}
+
+.metrics-panel--right {
+  border-left: 4px solid #16a34a;
+}
+
+.metrics-panel .metric-chip {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.metrics-panel--left .metric-chip--naive {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.metrics-panel--right .metric-chip--reuse {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.metrics-panel .metric-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.metrics-panel .metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.metrics-panel .metric-label {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.metrics-panel .metric-value {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.metrics-panel .metric-value--gc-high {
+  color: #dc2626;
+}
+
+.metrics-panel .metric-value--gc-none {
+  color: #16a34a;
+}
+
+.metrics-panel .metric-hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  line-height: 1.4;
+}
+
+/* ----- Layout ----- */
+#layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  height: calc(100vh - 72px - 100px);
+  min-height: 0;
+  align-items: stretch;
+}
+
+.column {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.column:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+}
+
+.column--left {
+  background: var(--left-bg);
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: 0 12px 40px rgba(220, 38, 38, 0.08), var(--shadow-soft);
+}
+
+.column--left:hover {
+  border-color: rgba(220, 38, 38, 0.45);
+}
+
+.column--right {
+  background: var(--right-bg);
+  border-color: rgba(22, 163, 74, 0.3);
+  box-shadow: 0 12px 40px rgba(22, 163, 74, 0.08), var(--shadow-soft);
+}
+
+.column--right:hover {
+  border-color: rgba(22, 163, 74, 0.5);
+}
+
+/* Column accent strip (left edge) */
+.column__strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.column--left .column__strip {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+}
+
+.column--right .column__strip {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+}
+
+/* Column label (identity at top) */
+.column__label {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 10px 20px;
+  background: rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.column__label strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.column__label span:not(.column__badge) {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.column__badge {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.column__badge--left {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+}
+
+.column__badge--right {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+}
+
+.column--left .column__content {
+  flex: 1;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.column--left .column__content::-webkit-scrollbar {
+  display: none;
+}
+
+.column--right .column__content {
+  flex: 1;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.column--right .column__content::-webkit-scrollbar {
+  display: none;
+}
+
+/* ----- Cards: glassmorphism + soft shadow + content-first ----- */
+.card {
+  position: absolute;
+  left: 14px;
+  width: calc(100% - 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  will-change: transform;
+  transition: none;
+}
+
+.heavy {
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+}
+
+.tweet-card {
+  background: var(--left-card-bg);
+  height: 200px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.tweet-card .content {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.spacer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+}
+
+/* ----- Right: list cards ----- */
+.card--right {
+  background: var(--right-card-bg);
+  border: 1px solid rgba(22, 163, 74, 0.15);
+  box-shadow: 0 10px 36px rgba(22, 163, 74, 0.06);
+}
+
+.card--right [data-tweet-part] {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.card--right .content--card-num {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 4px;
+}

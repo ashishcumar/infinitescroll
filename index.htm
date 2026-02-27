@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinite Scroll · Naive vs Reuse</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="header-title">Infinite Scroll: Naive vs Reuse</h1>
+      <p class="header-subtitle">Compare create/destroy DOM with Twitter-style pool reuse</p>
+      <p class="header-hint">Scroll each column to see how metrics change</p>
+    </header>
+    <div class="metrics-strip">
+      <div class="metrics-panel metrics-panel--left" id="statsLeft"></div>
+      <div class="metrics-panel metrics-panel--right" id="statsRight"></div>
+    </div>
+    <div id="layout">
+      <div class="column column--left" id="leftCol">
+        <div class="column__strip" aria-hidden="true"></div>
+        <div class="column__label">
+          <span class="column__badge column__badge--left">1</span>
+          <div>
+            <strong>Naive</strong>
+            <span>Create & destroy DOM on scroll</span>
+          </div>
+        </div>
+        <div class="column__content" id="leftContent"></div>
+      </div>
+      <div class="column column--right" id="rightCol">
+        <div class="column__strip" aria-hidden="true"></div>
+        <div class="column__label">
+          <span class="column__badge column__badge--right">2</span>
+          <div>
+            <strong>Reuse</strong>
+            <span>Fixed pool · update content only</span>
+          </div>
+        </div>
+        <div class="column__content" id="rightContent"></div>
+      </div>
+    </div>
+  </body>
+</html>
